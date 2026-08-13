@@ -9,8 +9,8 @@ class HomeScreen extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    final MemoryProvider = Provider.of<MemoryProvider>(context);
-    final memories = MemoryProvider.memories;
+    final memoryProvider = Provider.of<MemoryProvider>(context);
+    final memories = memoryProvider.memories;
 
     return Scaffold(
       appBar: AppBar(
@@ -39,8 +39,8 @@ class HomeScreen extends StatelessWidget{
             onTap: () {
               Navigator.push(
                 context,
-                MeterialPageRoute(
-                  builder: (_) => DetailScreen(imagePath: item.imagePath);
+                MaterialPageRoute(
+                  builder: (_) => DetailScreen(imagePath: item.imagePath),
                 ),
               );
             },
@@ -49,6 +49,7 @@ class HomeScreen extends StatelessWidget{
               child: Image.file(
                 File(item.imagePath),
                 fit: BoxFit.cover,
+                // Boas práticas: limita o buffer do cache da imagem renderizada na grada
                 cacheWidth: 300,
                 errorBuilder: (context, error, StackTrace) {
                   return Container(
@@ -62,7 +63,7 @@ class HomeScreen extends StatelessWidget{
         }, 
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => MemoryProvider.pickImages(),
+        onPressed: () => memoryProvider.pickImages(),
         icon: const Icon(Icons.add_a_photo),
         label: const Text('Adicionar Fotos'),
       ),

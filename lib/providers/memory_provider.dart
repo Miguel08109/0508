@@ -11,7 +11,7 @@ class MemoryProvider extends ChangeNotifier{
   Future pickImages() async {
     try {
       final List  pickedFiles = await _picker.pickMultiImage(
-        imageQuality: 80,
+        imageQuality: 80,// Reduz o tamanho da imagem para otimizar memória
       );
 
       if (pickedFiles.isEmpty) return;
